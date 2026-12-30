@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Diver Kids Barraquinhas</title>
+<meta name="claude:search" content="Cardápio digital de um buffet de barraquinhas para festas. O cliente escolhe o número de convidados, navega por categorias, abre a ficha de cada combo ou barraquinha, escolhe opções e extras, vê o total estimado no carrinho e envia o pedido pelo WhatsApp. Abre com um vídeo da equipe cozinhando que se mistura ao fundo creme, e segue em creme, verde e amarelo com fotos das comidas. Também: menu online, catálogo com carrinho, orçamento de festa.">
+<meta name="description" content="Cardápio digital da Diver Kids, buffet de barraquinhas em Pelotas. Monte o pedido da sua festa e envie pelo WhatsApp.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fffbf6">
+<link rel="icon" href="img/logo.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@400;900&family=Montserrat:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="blob" clipPathUnits="objectBoundingBox"><path transform="scale(.0020687 .0027211) translate(-59 -152.5)" d="M501.7 219.2C414.8 100 303.2 200.2 298.3 202.4 271 214.6 237.9 208.9 207.9 211.3 140.6 216.5 105.9 243 73 296.6 56 324.4 55 367.5 61.3 397.4 75.2 467.1 131.1 537.1 210.3 514.6 255.3 501.8 267.9 487.9 323.2 498.7 355.2 504.9 399.4 519.7 430.2 502.5 541.4 466.1 565.4 306.6 501.7 219.2Z"/></clipPath></svg>
+
+<header class="topo"><div class="larg linha"><a href="#inicio"><img src="img/logo.svg" alt="Diver Kids" width="112" height="40"></a>
+<label class="quantos">Convidados <select id="selFaixa"></select></label></div>
+<nav class="abas" id="abas" aria-label="Categorias"><a href="#combos">Combos</a><a href="#lanches">Lanches</a><a href="#doces">Doces e pipoca</a><a href="#churrasquinho">Churrasquinho</a><a href="#junino">Junino</a><a href="#contratacao">Como contratar</a></nav></header>
+
+<main>
+<section class="capa" id="inicio">
+<video id="video" muted loop playsinline autoplay aria-hidden="true" tabindex="-1"></video>
+<div class="larg">
+  <div><h1><img src="img/t-cardapio.svg" alt="Cardápio barraquinhas"></h1>
+    <p class="lema">O sabor certo para sua festa, em Pelotas e região.</p>
+    <a class="cta" href="#combos">Montar meu pedido</a></div>
+  <fieldset class="conv"><legend>Para quantos convidados?</legend><div id="faixas"></div>
+    <label class="mais" id="maisBox" hidden>Quantos convidados? <input id="maisQtd" type="number" inputmode="numeric" min="101" step="1" placeholder="Ex.: 150"></label>
+    <p id="faixaNota"></p></fieldset>
+</div></section>
+<p class="fatos"><span><b>4 horas</b> de alimentação liberada</span><span><b>Até 7 anos</b> não paga (limite de 20 crianças)</span><span><b>+ 11.500</b> eventos desde 2015</span></p>
+
+<section id="combos"><div class="larg"><h2><img src="img/t-combos.svg" alt="Barraquinhas com combos"></h2>
+<p class="sub">Toque em um combo para ver o que vem, escolher as opções e o brinde.</p><div class="lista" id="listaCombos"></div></div></section>
+<section class="pessego"><div class="larg"><h2><img src="img/t-individuais.svg" alt="Barraquinhas, valores individuais"></h2>
+<div id="lanches"><h3 class="cat">Lanches</h3><div class="lista" id="lista-lanches"></div></div>
+<div id="doces"><h3 class="cat">Doces e pipoca</h3><div class="lista" id="lista-doces"></div></div></div></section>
+<section class="verde"><div class="larg duas">
+<div id="churrasquinho"><h2 class="txt">Churrasquinho</h2><p>Vendido por unidade, com contratação mínima de 100 unidades. Não entra na alimentação liberada.</p><div id="listaChurras"></div><p id="churrasNota" role="status"></p></div>
+<div id="junino"><h2 class="txt">Cardápio junino</h2><p>Marque o que quer na festa. O valor é passado pelo WhatsApp.</p><div class="chips" id="listaJunino"></div></div>
+</div></section>
+<section id="contratacao"><div class="larg"><h2><img src="img/t-passo.svg" alt="Passo a passo de uma boa contratação" loading="lazy"></h2>
+<div class="passos"><div class="foto2"><img class="blob" src="img/barraca.jpg" alt="Barraquinhas da Diver Kids montadas em um salão" loading="lazy"></div>
+<ul><li><b>Energia elétrica.</b> Confira se o local tem energia 220 V disponível durante todo o evento.</li>
+<li><b>Local das barraquinhas.</b> Escolha onde elas vão ficar antes da nossa chegada, para evitar atrasos.</li>
+<li><b>Consumo no evento.</b> A alimentação é liberada por 4 horas e não pode ser levada para casa.</li>
+<li><b>Número de convidados.</b> Pode ser combinado até 3 dias antes do evento. Depois disso não muda.</li>
+<li><b>Prestadores de serviço.</b> Servimos quem trabalha no evento com moderação, como cortesia.</li>
+<li><b>Fora de Pelotas.</b> Há valor adicional de deslocamento por km e contratação mínima de 3 barraquinhas pagantes.</li></ul></div></div></section>
+</main>
+<footer><div class="larg"><img src="img/logo.svg" alt="Diver Kids" width="140" height="50"><p>Buffet de barraquinhas em Pelotas</p><p><a href="https://www.instagram.com/diverkidspel/" target="_blank" rel="noopener">Instagram @diverkidspel</a><a id="foneRodape" target="_blank" rel="noopener"></a></p></div></footer>
+
+<a class="balao" id="balao" target="_blank" rel="noopener" aria-label="Dúvida? Falar com a Diver Kids no WhatsApp"><span class="duvida">Dúvida?</span><img src="img/balao.jpg" alt="" width="76" height="76"><i id="balaoZap"></i></a>
+<div class="barra" id="barra" hidden></div>
+
+<dialog id="ficha" aria-labelledby="fichaNome"><div id="fichaCorpo"></div></dialog>
+<dialog id="pedido" aria-labelledby="pedidoNome"><button type="button" class="x" data-a="fechar" aria-label="Fechar pedido">×</button>
+<div class="dentro"><h2 class="txt" id="pedidoNome">Seu pedido</h2><div id="itens"></div>
+<form id="dados" autocomplete="on"><h3>Dados da festa</h3><p>Preencha o que já souber.</p>
+<label>Seu nome<input id="nome" name="name" autocomplete="name"></label>
+<div class="par"><label>Data do evento<input id="data" type="date"></label><label>Horário<input id="hora" type="time"></label></div>
+<div class="par"><label>Bairro ou local<input id="local"></label><label>Crianças de até 7 anos<input id="criancas" type="number" inputmode="numeric" min="0"></label></div>
+<label class="cx"><input id="fora" type="checkbox">O evento é fora do perímetro urbano de Pelotas</label>
+<label>Observações<textarea id="obs" rows="2"></textarea></label></form></div>
+<div class="base" id="fechamento"></div></dialog>
+<script src="dados.js"></script><script src="app.js"></script>
+</body></html>
