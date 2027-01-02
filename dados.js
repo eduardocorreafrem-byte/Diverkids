@@ -46,6 +46,7 @@ const TURBINE = {
   hamburguer: [["Cheddar fatia", 2], ["Bacon", 1], ["Cebola roxa", 1], ["Cebola caramelizada", 1.5], ["Barbecue", 1.5]],
   creps: [["Frango", 3], ["Alcatra", 5], ["Bacon", 3], ["Carne de panela", 5], ["Brócolis", 1], ["Nutella", 5], ["Stikadinho", 3], ["Chocolate branco", 3], ["Paçoca", 2]],
   pizza: [["Alcatra", 5], ["Bacon", 4], ["Carne de panela", 5], ["Nutella", 5], ["Stikadinho", 4], ["Ouro Branco", 4]],
+  pastel: [["Alcatra", 5], ["Bacon", 4], ["Carne de panela", 5], ["Nutella", 5], ["Stikadinho", 4], ["Ouro Branco", 4]], // iguais aos da pizza
   churrosg: [["Ouro Branco", 3], ["Sonho de Valsa", 3], ["Nutella", 5], ["Stikadinho", 3], ["Paçoca", 2], ["Chocolate branco", 2]],
   acai: [["Morango", 5], ["Banana", 2], ["Uva", 3], ["Nutella", 5]],
 };

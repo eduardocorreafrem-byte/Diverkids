@@ -72,3 +72,8 @@ h1 img{width:min(100%,440px)}.lema{font-size:20px;font-weight:500;margin:14px 0 
 .capa .conv{background:#fff;box-shadow:0 2px 0 #ecd9c3}
 .capaf:has(.n1){height:min(300px,38dvh)}
 .balao{text-decoration:none}.duvida{position:absolute;right:0;bottom:calc(100% + 9px);background:var(--a);color:var(--t);font:700 14px/1 Montserrat,sans-serif;padding:8px 12px;border-radius:14px;white-space:nowrap;box-shadow:0 2px 8px #0003}.duvida::after{content:"";position:absolute;right:26px;top:calc(100% - 1px);border:7px solid transparent;border-top-color:var(--a);border-bottom:0}
+/* Seletor de convidados: grade 5 x 2, tudo visível sem rolar */
+.capa .conv{padding:20px 22px 18px}#faixas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;overflow:visible;margin:0;padding:0}
+#faixas button{width:100%;min-width:0;height:58px;padding:0 4px;border:2px solid transparent;border-radius:16px;background:var(--p);color:var(--ve);font:900 26px/1 "Londrina Solid",sans-serif;transition:background .15s}#faixas button:hover{border-color:var(--v)}#faixas button[aria-pressed=true]{background:var(--v);color:#fff;box-shadow:0 4px 12px #008e4655}#f-0{font-size:21px!important}#faixaNota{margin-top:12px}
+@media(max-width:600px){.capa .conv{padding:16px}#faixas{gap:8px}#faixas button{height:52px;font-size:24px;border-radius:14px}#f-0{font-size:17px!important}#faixaNota{font-size:13px}}
+@media(max-width:820px){.balao{transition:bottom .25s}.balao.sobe{bottom:calc(100dvh - 306px)}.mais input{display:block;margin:6px 0 0;width:100%}}

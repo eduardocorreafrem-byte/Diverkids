@@ -103,10 +103,10 @@ function limpaExtras() { const tem = presentes(); for (const k in S.extras) if (
 function render() {
   limpaExtras();
   try { localStorage.setItem(CHAVE, JSON.stringify(S)); } catch {}
-  put("faixas", [...FAIXAS, 0].map(f => chip("f-" + f, "faixa|" + f, S.faixa === f, f || "Mais de 100")).join(""));
+  put("faixas", [...FAIXAS, 0].map(f => `<button type="button" id="f-${f}" data-a="faixa|${f}" aria-pressed="${S.faixa === f}"${f ? "" : ` aria-label="Mais de 100"`}>${f || "+ de 100"}</button>`).join(""));
   $("selFaixa").value = S.faixa;
   $("maisBox").hidden = i() >= 0;
-  $("faixaNota").textContent = i() < 0 ? "Acima de 100 convidados, o valor é passado pelo WhatsApp." : "Número quebrado? Marque a faixa mais próxima e escreva o número exato nas observações.";
+  $("faixaNota").textContent = i() < 0 ? "Acima de 100 convidados, o valor é passado pelo WhatsApp." : "Outro número? Marque o mais próximo e escreva o exato nas observações.";
   put("listaCombos", COMBOS.map(c => linha("c-" + c.id, "abrir|combos|" + c.id, S.combos[c.id], c.itens.map(nomeItem).join(" + "), c.semBrinde ? "Crepes salgados e doces com batatas fritas na hora" : "Brinde: algodão doce ou pipoca", txt(precoCombo(c, S.combos[c.id])), c.itens.flat().slice(0, 4))).join(""));
   for (const cat of ["lanches", "doces"]) put("lista-" + cat, BARRACAS.filter(b => b.cat === cat).map(b => linha("i-" + b.id, "abrir|barracas|" + b.id, S.barracas[b.id], b.nome, resumoB(b), txt(val(b.precos)), [b.id])).join(""));
   put("listaJunino", JUNINO.map((j, k) => chip("j-" + k, "junino|" + j, S.junino[j], j)).join(""));
@@ -173,6 +173,10 @@ fonte(); estreita.addEventListener("change", fonte);
 // Se o celular bloquear o início automático, começa no primeiro toque.
 document.addEventListener("pointerdown", toca, { once: true });
 addEventListener("scroll", marca, { passive: true });
+// No celular, o balão sobe para cima do vídeo enquanto estiver sobre a escolha de convidados.
+const desvia = () => { const r = document.querySelector(".conv").getBoundingClientRect(); $("balao").classList.toggle("sobe", estreita.matches && r.top < innerHeight && r.bottom > innerHeight - 130); };
+for (const e of ["scroll", "resize"]) addEventListener(e, desvia, { passive: true });
+desvia();
 $("listaChurras").innerHTML = CHURRASQUINHO.map(([n, p], k) => `<div class="lin"><div><b>${n}</b><small>${rs(p)} a unidade</small></div><div class="qt"><button type="button" data-a="passo|${k}|-10" aria-label="Tirar 10 de ${n}">−</button><input id="q-${k}" data-q="${k}" type="number" inputmode="numeric" min="0" aria-label="Quantidade de ${n}"><button type="button" data-a="passo|${k}|10" aria-label="Pôr 10 de ${n}">+</button></div></div>`).join("");
 $("maisQtd").value = S.mais;
 for (const c of CAMPOS) if (S.dados[c]) $(c)[c === "fora" ? "checked" : "value"] = S.dados[c];
