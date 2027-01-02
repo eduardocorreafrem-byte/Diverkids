@@ -60,7 +60,6 @@ const antes = {};
 function put(id, html) { if (antes[id] === html) return; const f = document.activeElement?.id; $(id).innerHTML = antes[id] = html; if (f && f !== document.activeElement?.id) $(f)?.focus({ preventScroll: true }); }
 const chip = (id, act, on, t) => `<button type="button" id="${esc(id)}" data-a="${esc(act)}" aria-pressed="${!!on}">${esc(t)}</button>`;
 
-const oQueVem = b => b.lista ? `<div class="vem"><b>${b.titulo}</b><ul>${b.lista.map(x => `<li>${x}</li>`).join("")}</ul></div>` : `<p>${b.info}</p>`;
 const rotulo = () => i() < 0 ? "mais de 100 convidados" : `para ${S.faixa} convidados`;
 const ZAP = `<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.200 19.500L3 29l6.700-1.700A13 13 0 1 0 16 3zm0 2.400a10.600 10.600 0 1 1-5.600 19.600l-.5-.3-3.500.9.900-3.400-.3-.5A10.600 10.600 0 0 1 16 5.400zM11.300 9.700c-.3 0-.7.100-1 .5-.4.400-1.300 1.300-1.300 3.100s1.300 3.600 1.500 3.800c.2.300 2.600 4.100 6.400 5.600 3.200 1.200 3.800 1 4.500.9.700-.1 2.200-.9 2.500-1.800.3-.8.3-1.600.2-1.700-.1-.2-.3-.3-.7-.5l-2.500-1.200c-.3-.1-.6-.2-.8.2l-1.200 1.500c-.2.200-.4.300-.8.100-.4-.2-1.600-.6-3-1.800a11 11 0 0 1-2.100-2.600c-.2-.4 0-.6.200-.8l.6-.7.300-.6c.1-.2 0-.4 0-.6l-1.200-2.800c-.3-.6-.6-.6-.8-.6z"/></svg>`;
 
@@ -68,10 +67,13 @@ const ZAP = `<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColo
 const mos = ids => `<span class="mos n${ids.length}">${ids.map(foto).join("")}</span>`;
 const linha = (id, act, on, nome, sub, preco, ids) => `<button type="button" class="item${on ? " on" : ""}" id="${id}" data-a="${act}"><span><strong>${nome}</strong><small>${sub}</small><em>${preco}</em></span><span class="mini">${mos(ids)}<span class="mais1">${on ? "No pedido" : "+"}</span></span></button>`;
 const precoCombo = (c, s) => i() < 0 ? null : val(c.precos) + (s?.brinde === "Churros tradicional" ? val(TROCA_CHURROS) : 0);
-const resumoB = b => b.lista ? b.lista.join(", ") : b.info;
+const resumoB = b => b.sabores ? Object.entries(b.sabores).map(([k, v]) => `${v.length} sabores ${k.toLowerCase()}`).join(" e ") + ". Toque para ver todos." : b.lista ? `<b>${b.titulo}:</b> ${b.lista.map((x, n) => n ? x[0].toLowerCase() + x.slice(1) : x).join(", ").replace("ovomaltine", "Ovomaltine")}` : b.info;
 
 // Ficha do produto: F guarda as escolhas até o cliente confirmar.
 let F = null;
+const grupo = (k, v) => `<span class="gt">${k}</span><span class="gl">${v.map(y => `<span>${y}</span>`).join("")}</span>`;
+const sabores = b => b.sabores ? Object.entries(b.sabores).map(([k, v]) => grupo("Sabores " + k.toLowerCase(), v)).join("") : b.lista ? grupo(b.titulo, b.lista) : `<span class="gi">${b.info}</span>`;
+const peca = (id, extra = "") => `<span class="cab"><img src="img/${id}.jpg" alt=""><strong>${B[id].nome}</strong>${extra}</span>${sabores(B[id])}`;
 const acha = f => f.t === "combos" ? COMBOS.find(c => c.id === f.id) : B[f.id];
 const pecasDe = f => f.t === "combos" ? escolhidos(acha(f), f.s) : [f.id];
 function abre(t, id) {
@@ -82,20 +84,22 @@ function abre(t, id) {
 function desenha() {
   const c = F.t === "combos" ? acha(F) : null, no = !!S[F.t][F.id], ids = c ? c.itens.flat() : [F.id];
   const nome = c ? c.itens.map(nomeItem).join(" + ") : B[F.id].nome, rol = $("fichaCorpo").querySelector(".dentro")?.scrollTop || 0;
-  const aberta = $("fichaCorpo").querySelector("details")?.open;
-  let h = "";
+  const pecasF = pecasDe(F);
+  let oq = "", h = "";
   if (c) {
-    c.itens.forEach((x, k) => { if (Array.isArray(x)) h += `<div class="op"><b>Escolha uma</b><div class="chips">${x.map(y => chip(`o-${k}-${y}`, `op|${k}|${y}`, (F.s.op[k] || x[0]) === y, B[y].nome)).join("")}</div></div>`; });
+    // Todas as barraquinhas do combo, com sabores abertos. As de escolha são o próprio botão.
+    c.itens.forEach((x, k) => { oq += Array.isArray(x)
+      ? `<fieldset class="esc"><legend>Escolha uma: ${x.map(y => B[y].nome).join(" ou ")}</legend><div class="pecas">${x.map(y => { const on = (F.s.op[k] || x[0]) === y; return `<button type="button" class="peca" id="o-${k}-${y}" data-a="op|${k}|${y}" aria-pressed="${on}">${peca(y, `<span class="marca">${on ? "Escolhido" : "Escolher"}</span>`)}</button>`; }).join("")}</div></fieldset>`
+      : `<div class="peca">${peca(x)}</div>`; });
+    oq = `<div class="pecas combo">${oq}</div>`;
     if (!c.semBrinde) { const t = val(TROCA_CHURROS); h += `<div class="op"><b>Brinde</b><div class="chips">${["Algodão doce", "Pipoca", ...(trocavel(c) ? ["Churros tradicional"] : [])].map((b, k) => chip(`b-${k}`, `brinde|${b}`, F.s.brinde === b, b + (k === 2 && t ? ` + ${rs(t)}` : ""))).join("")}</div></div>`; }
-  }
-  const sab = b => b.sabores ? Object.entries(b.sabores).map(([k, v]) => `<div class="vem"><b>${k}</b><ul>${v.map(y => `<li>${y}</li>`).join("")}</ul></div>`).join("") : oQueVem(b);
-  const pecasF = pecasDe(F), oq = c ? `<details${aberta ? " open" : ""}><summary>O que vem em cada barraquinha</summary>${pecasF.map(x => `<h4>${B[x].nome}</h4>${sab(B[x])}`).join("")}</details>` : sab(B[F.id]);
+  } else oq = `<div class="peca so">${sabores(B[F.id])}</div>`;
   const comEx = pecasF.filter(b => TURBINE[b]);
   const ex = comEx.length ? `<div class="op"><b>Turbine sua barraquinha (valor por pessoa)</b>${comEx.map(b => `${c ? `<h4>${B[b].nome}</h4>` : ""}<div class="chips">${TURBINE[b].map(([e, p], k) => chip(`x-${b}-${k}`, `extra|${b}|${e}`, F.ex[b + "|" + e], `${e} ${rs(p)}`)).join("")}</div>`).join("")}</div>` : "";
   const n = pessoas(), somaEx = n ? comEx.reduce((t, b) => t + TURBINE[b].reduce((u, [e, p]) => u + (F.ex[b + "|" + e] ? p * n : 0), 0), 0) : 0;
   const v = c ? precoCombo(c, F.s) : val(B[F.id].precos), tot = v == null ? "sob consulta" : rs(v + somaEx);
   delete antes.fichaCorpo;
-  put("fichaCorpo", `<div class="capaf">${mos(ids)}</div><button type="button" class="x" id="fx" data-a="fechar" aria-label="Fechar">×</button><div class="dentro"><h2 class="txt" id="fichaNome">${nome}</h2><div class="preco">${txt(v)}<small>${rotulo()}, 4 horas de alimentação liberada</small></div>${oq}${h}${ex}</div><div class="base duo">${no ? `<button type="button" class="bt tira" id="ftira" data-a="tirarF">Remover</button>` : ""}<button type="button" class="bt" id="fok" data-a="confirma">${no ? "Salvar" : "Adicionar"} · ${tot}</button></div>`);
+  put("fichaCorpo", `${c ? "" : `<div class="capaf">${mos(ids)}</div>`}<button type="button" class="x" id="fx" data-a="fechar" aria-label="Fechar">×</button><div class="dentro"><h2 class="txt" id="fichaNome">${nome}</h2><div class="preco">${txt(v)}<small>${rotulo()}, 4 horas de alimentação liberada</small></div>${oq}${h}${ex}</div><div class="base duo">${no ? `<button type="button" class="bt tira" id="ftira" data-a="tirarF">Remover</button>` : ""}<button type="button" class="bt" id="fok" data-a="confirma">${no ? "Salvar" : "Adicionar"} · ${tot}</button></div>`);
   $("fichaCorpo").querySelector(".dentro").scrollTop = rol;
 }
 function limpaExtras() { const tem = presentes(); for (const k in S.extras) if (!tem.has(k.split("|")[0])) delete S.extras[k]; }
